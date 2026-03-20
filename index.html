@@ -1,0 +1,45 @@
+const container = document.getElementById('chat-container');
+            const lastMsg = container.querySelector('.msg-bubble:last-child .prose');
+            if (lastMsg) {
+                lastMsg.innerHTML = marked.parse(content);
+                container.scrollTop = container.scrollHeight;
+            }
+        }
+
+        // --- Settings Logic ---
+        function openSettings() {
+            document.getElementById('api-key-input').value = state.apiKey;
+            document.getElementById('model-input').value = state.model;
+            document.getElementById('system-prompt-input').value = state.systemPrompt;
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function closeSettings() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            state.apiKey = document.getElementById('api-key-input').value;
+            state.model = document.getElementById('model-input').value || 'deepseek/deepseek-r1:free';
+            state.systemPrompt = document.getElementById('system-prompt-input').value;
+            
+            localStorage.setItem('nexus_api_key', state.apiKey);
+            localStorage.setItem('nexus_model', state.model);
+            localStorage.setItem('nexus_system_prompt', state.systemPrompt);
+            
+            document.getElementById('current-model-badge').innerText = state.model.split('/').pop();
+            closeSettings();
+        }
+
+        function saveChats() {
+            localStorage.setItem('nexus_chats', JSON.stringify(state.chats));
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
